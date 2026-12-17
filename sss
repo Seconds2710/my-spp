@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATK Phú Đình – Chạm ký ức chiến khu, thưởng hương vị núi rừng</title>
+<meta name="description" content="Tour 2 ngày 1 đêm ATK Phú Đình, Thái Nguyên: bản đồ hành trình, thẻ thông hành đóng dấu, ẩm thực bếp Hoàng Cầm, homestay nhà sàn.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root{--g:1;--muc:#1b1f1c;--tl:#d8d5ca;--sang:#eaf2e5;--xanh:#2f6b3f;--che:#c79a1f;--do:#b3261e;--vien:#a9ad9f;
+--mono:"IBM Plex Mono",Consolas,"Courier New",monospace;--sans:"Be Vietnam Pro","Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.65 var(--sans);color:var(--muc);background:color-mix(in srgb,var(--tl) calc(var(--g)*100%),var(--sang))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--che);outline-offset:2px}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--mono);line-height:1.2}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:8px}
+.lead{max-width:60ch;color:#3d463f;margin-bottom:30px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 .95rem var(--mono);padding:12px 22px;background:var(--che);color:var(--muc);text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.line{background:transparent;color:inherit;border:2px solid currentColor}
+.btn.dark{background:var(--muc);color:#fff}
+.art{filter:grayscale(var(--g)) sepia(calc(var(--g)*.35)) contrast(calc(1 + var(--g)*.1))}
+header{position:sticky;top:0;z-index:20;background:var(--muc);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:16px}
+.logo{font:700 1.15rem var(--mono);text-decoration:none}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--muc);color:#fff;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);margin-bottom:18px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tele{position:relative;background:var(--tl);color:var(--muc);padding:26px 24px;transform:rotate(-1.5deg);box-shadow:0 16px 36px rgba(0,0,0,.5);font:400 .95rem/1.7 var(--mono);min-height:260px}
+.tele b{display:block;border-bottom:2px solid var(--muc);margin-bottom:10px;padding-bottom:6px}
+.tele .cur::after{content:"▌";animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.seal{position:absolute;right:14px;bottom:14px;border:3px double var(--do);color:var(--do);font:700 1.05rem var(--mono);padding:6px 12px;transform:rotate(-9deg);opacity:.85}
+.mapgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+.mapbox{background:#cfcbbc;border:2px solid var(--muc);padding:6px}
+svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node circle{fill:#f3f1e8;stroke:var(--muc);stroke-width:3}
+.node text{font:700 14px var(--mono);fill:var(--muc);pointer-events:none}
+.node .lb{font:400 13px var(--mono);paint-order:stroke;stroke:#e9e6da;stroke-width:4px}
+.node.on circle{stroke:var(--do);fill:#f6d9d5}
+.node.sel circle{stroke-width:5;r:19}
+.panel{background:#f3f1e8;border:2px solid var(--muc);padding:22px;min-height:250px}
+.panel small{font:700 .85rem var(--mono);color:var(--xanh)}
+.panel h3{font-size:1.35rem;margin:4px 0 8px}
+.panel p{margin-bottom:14px;color:#3d463f}
+.pn{display:flex;gap:8px;flex-wrap:wrap}
+.stampbtn{background:var(--do);color:#fff;border:0;padding:9px 16px;font:700 .88rem var(--mono);cursor:pointer}
+.stampbtn.done{background:transparent;color:var(--do);border:2px solid var(--do);cursor:default}
+.mini{background:transparent;border:2px solid var(--muc);padding:7px 12px;font:700 .85rem var(--mono);cursor:pointer}
+.pass{margin-top:26px}
+.pass h3{font-size:1.15rem;margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
+.slot{aspect-ratio:1;max-width:130px;border:2px dashed var(--vien);border-radius:50%;display:grid;place-items:center;text-align:center;font:400 .72rem/1.2 var(--mono);padding:10px;color:#6b7068}
+.slot.on{border:4px double var(--do);color:var(--do);font-weight:700;transform:rotate(var(--r));animation:st .35s ease-out}
+@keyframes st{from{transform:scale(1.8) rotate(var(--r));opacity:0}to{transform:scale(1) rotate(var(--r));opacity:1}}
+.pass .count{margin-top:12px;font:700 .95rem var(--mono);color:var(--xanh)}
+.pass button.rs{background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;font-size:.85rem;color:#555;margin-left:10px}
+.cmp{position:relative;border:2px solid var(--muc);overflow:hidden;background:#000}
+.cmp .layer{display:block}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .cap{position:absolute;bottom:10px;padding:4px 10px;background:var(--muc);color:#fff;font:700 .82rem var(--mono)}
+.cmp .cap.l{left:10px}.cmp .cap.r{right:10px}
+.cmp .ph{width:100%;aspect-ratio:2/1;background-size:cover;background-position:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tk{background:#f3f1e8;border:2px dashed var(--muc);border-left:12px solid var(--xanh);padding:20px}
+.tk h3{font-size:1.15rem;margin-bottom:6px}
+.tk p{font-size:.93rem;color:#3d463f}
+.tk .price{font:700 1.6rem var(--mono);color:var(--xanh);margin:8px 0}
+.tk .price small{font:400 .8rem var(--sans);color:#555}
+.tk ul{padding-left:18px;margin-bottom:14px;font-size:.92rem}
+.tk.hot{border-left-color:var(--do)}
+.tag{display:inline-block;background:var(--do);color:#fff;font:700 .75rem var(--mono);padding:2px 10px;margin-bottom:8px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px}
+.f{display:flex;flex-direction:column;gap:5px}.f.full{grid-column:1/-1}
+label{font:700 .88rem var(--mono)}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{font:inherit;padding:11px 12px;border:2px solid var(--muc);background:#fff;color:var(--muc);width:100%}
+.err{color:var(--do);font-size:.82rem;min-height:1.1em}
+.total{grid-column:1/-1;font:700 1.35rem var(--mono)}
+#result{display:none;margin-top:28px;max-width:760px;background:#f3f1e8;border:2px solid var(--xanh);padding:22px}
+#result pre{white-space:pre-wrap;font:400 .95rem var(--mono);margin:10px 0 16px}
+#result .row{display:flex;gap:10px;flex-wrap:wrap}
+footer{background:var(--muc);color:#d5dccf;padding:44px 0;font-size:.92rem}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer h3{color:#fff;font-size:1.1rem;margin-bottom:6px}
+.pic{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,#9db39a,#5f8467);overflow:hidden;display:grid;place-items:center}
+.pic .ph{font:400 .76rem var(--mono);color:#fff;text-align:center;padding:12px;opacity:.9}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .bd{position:absolute;left:10px;top:10px;z-index:1;background:var(--muc);color:#fff;font:700 .75rem var(--mono);padding:3px 10px}
+.tk.im{padding:0;border-left-width:2px}
+.tk.im .bodyc{padding:18px 20px 20px}
+.panel{padding:0}.panel .pic{aspect-ratio:16/9}.panel>:not(.pic){margin-left:22px;margin-right:22px}.panel>.pn{margin-bottom:22px}.panel small{display:block;margin-top:16px}
+details{margin-top:10px}summary{cursor:pointer;font:700 .88rem var(--mono);padding:9px 12px;background:#e4e1d4;list-style:none}
+details p{margin-top:10px}
+.stay{display:grid;grid-template-columns:1.1fr 1fr;border:2px solid var(--muc);background:#f3f1e8}
+.stay .pic{aspect-ratio:auto;min-height:340px}.stay .bodyc{padding:28px}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.room{border:2px dashed var(--muc);padding:12px;font-size:.88rem}
+.room b{font-family:var(--mono)}.room .price{font:700 1.15rem var(--mono);color:var(--do)}.room small{font:400 .78rem var(--sans);color:#555}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gal .pic{aspect-ratio:4/3}.gal figcaption{font:400 .82rem var(--mono);padding-top:6px}
+.cmp .bar::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:var(--muc);display:grid;place-items:center;font:700 1.15rem var(--mono);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.pair{border:2px solid var(--muc);background:#f3f1e8;font-size:.92rem}
+.pair .o{padding:12px 14px;background:#d8d5ca}.pair .n{padding:12px 14px;background:#dcecd8;border-top:2px dashed var(--muc)}
+.pair b{font-family:var(--mono);margin-right:6px}.pair .n b{color:var(--xanh)}
+@media(max-width:860px){.hero .wrap,.mapgrid,form,.stay,.rooms{grid-template-columns:1fr}.tele{transform:none}nav{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#top" id="logo"></a>
+<nav><a href="#hanh-trinh">Bản đồ</a><a href="#xua-nay">Xưa và nay</a><a href="#huong-vi">Hương vị</a><a href="#o-lai">Nhà sàn</a><a href="#thu-vien">Hình ảnh</a><a href="#tour">Tour</a><a href="#dat-tour">Đặt tour</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div><h1 id="slogan"></h1><p id="intro" style="max-width:46ch;opacity:.9"></p>
+ <div class="acts"><a class="btn" href="#hanh-trinh">Nhận mật lệnh</a><a class="btn line" href="#dat-tour">Đặt tour</a></div></div>
+ <div class="tele" aria-label="Bức điện mật lệnh"><b id="tt"></b><div id="tb"></div><span class="seal">MẬT LỆNH</span></div>
+</div></section>
+
+<section id="hanh-trinh"><div class="wrap"><h2>Bản đồ hành trình</h2>
+<p class="lead">Bấm vào từng điểm trên bản đồ để đọc câu chuyện và đóng dấu vào thẻ thông hành.</p>
+<div class="mapgrid"><div class="mapbox"><svg id="map" viewBox="0 0 800 520" role="group" aria-label="Bản đồ hành trình"></svg></div>
+<div class="panel" id="panel" aria-live="polite"></div></div>
+<div class="pass"><h3>Thẻ thông hành</h3><div class="slots" id="slots"></div><div><span class="count" id="count"></span><button class="rs" id="reset" type="button">Làm lại thẻ</button></div></div>
+</div></section>
+
+<section id="xua-nay"><div class="wrap"><h2>Xưa và nay</h2>
+<p class="lead">Kéo thanh trượt để chuyển từ chiến khu năm xưa sang núi rừng hôm nay.</p>
+<div class="cmp" id="cmp" style="--p:50%"><div class="layer art" id="now"></div><div class="layer top art" id="old" style="--g:1"></div>
+<div class="bar"></div><span class="cap l">Xưa</span><span class="cap r">Nay</span>
+<input type="range" min="0" max="100" value="50" id="rg" aria-label="Kéo để so sánh xưa và nay"></div><div class="pairs" id="pairs"></div></div></section>
+
+<section id="huong-vi"><div class="wrap"><h2>Hương vị núi rừng</h2>
+<p class="lead">Mỗi món ăn đi kèm một thẻ câu chuyện về nguồn gốc nguyên liệu và đời sống kháng chiến.</p>
+<div class="grid" id="foods"></div></div></section>
+
+<section id="o-lai"><div class="wrap"><div class="stay" id="stay"></div></div></section>
+
+<section id="thu-vien"><div class="wrap"><h2>Hình ảnh hành trình</h2>
+<p class="lead">Những khoảnh khắc đáng nhớ của ATK Phú Đình.</p><div class="gal" id="gal"></div></div></section>
+
+<section id="tour"><div class="wrap"><h2>Chọn tour</h2>
+<p class="lead">Giá là giá mẫu, bạn có thể sửa trong phần CONFIG.</p><div class="grid" id="tours"></div></div></section>
+
+<section id="qua"><div class="wrap"><h2>Quà lưu niệm</h2><p class="lead">Mang một phần ATK Phú Đình về nhà.</p><div class="grid" id="gifts"></div></div></section>
+
+<section id="dat-tour"><div class="wrap"><h2>Đặt tour</h2>
+<p class="lead">Điền thông tin, trang tạo sẵn phiếu để bạn gửi qua Zalo hoặc email cho đơn vị tổ chức.</p>
+<form id="bk" novalidate>
+ <div class="f"><label for="name">Họ và tên</label><input type="text" id="name" autocomplete="name"><span class="err" data-e="name"></span></div>
+ <div class="f"><label for="phone">Số điện thoại</label><input type="tel" id="phone" autocomplete="tel"><span class="err" data-e="phone"></span></div>
+ <div class="f"><label for="tour-sel">Tour</label><select id="tour-sel"></select></div>
+ <div class="f"><label for="date">Ngày khởi hành</label><input type="date" id="date"><span class="err" data-e="date"></span></div>
+ <div class="f"><label for="ppl">Số người</label><input type="number" id="ppl" min="1" max="50" value="2"><span class="err" data-e="ppl"></span></div>
+ <div class="f"><label for="email">Email (không bắt buộc)</label><input type="email" id="email" autocomplete="email"></div>
+ <div class="f full"><label for="note">Ghi chú</label><textarea id="note" rows="3" placeholder="Ví dụ: có trẻ nhỏ, ăn chay, cần xe đưa đón"></textarea></div>
+ <div class="total" id="total"></div>
+ <div class="f full"><button class="btn dark" type="submit">Tạo phiếu đặt tour</button></div>
+</form>
+<div id="result" role="status"><h3>Phiếu đặt tour đã sẵn sàng</h3><pre id="sum"></pre>
+<div class="row"><a class="btn" id="zalo" target="_blank" rel="noopener">Gửi qua Zalo</a><a class="btn dark" id="mail">Gửi qua email</a><button class="btn line" id="copy" type="button">Sao chép phiếu</button></div>
+<p id="cmsg" style="margin-top:10px;color:var(--xanh)"></p></div></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/* ====== CẤU HÌNH: SỬA NỘI DUNG Ở ĐÂY ====== */
+const CONFIG = {
+  brand: "ATK Phú Đình",
+  slogan: "Chạm ký ức chiến khu, thưởng hương vị núi rừng",
+  intro: "Hai ngày một đêm đi qua những địa danh kháng chiến ở Định Hóa, Thái Nguyên, tự tay nấu cơm bếp Hoàng Cầm và ngủ nhà sàn bên bếp lửa.",
+  contact: { phone: "0900000000", zalo: "0900000000", email: "lienhe@example.com", address: "ATK Định Hóa, Thái Nguyên", shopee: "https://shopee.vn/" },
+  // Muốn dùng ảnh thật cho phần Xưa và Nay: dán đường dẫn ảnh vào hai dòng dưới (để trống thì dùng tranh vẽ)
+  photoOld: "", photoNew: "",
+  compare: [
+    { old: "Bếp Hoàng Cầm nấu ít khói để không lộ vị trí, nuôi bộ đội giữa rừng.", now: "Du khách tự nhóm bếp, nấu cơm và ăn cơm lam, cá suối giữa núi rừng." },
+    { old: "Các cơ quan kháng chiến làm việc trong những căn lán giữa rừng.", now: "Nhà sàn Tày, Nùng có phòng khép kín, đêm hội bên bếp lửa." },
+    { old: "Đồng bào Việt Bắc che chở, nuôi giấu cán bộ.", now: "Đồng bào đón khách, cùng làm chè, làm nón lá và hát then." }
+  ],
+  // ẢNH: đặt file ảnh vào thư mục "images" cạnh file HTML này, rồi sửa tên file ở đây. Để trống thì hiện khung chờ ảnh.
+  images: {
+    hero: "images/hero.jpg",
+    places: { tn: "images/nha-tuong-niem.jpg", tk: "images/lan-tin-keo.jpg", pt: "images/doi-phong-tuong.jpg", bep: "images/bep-hoang-cam.jpg", kt: "images/thac-khuon-tat.jpg", ns: "images/nha-san-dem-hoi.jpg", ch: "images/che-phu-thinh.jpg", nl: "images/non-la-tay.jpg", cam: "images/vuon-cam.jpg" },
+    foods: ["images/com-bep-hoang-cam.jpg", "images/com-lam.jpg", "images/ca-suoi.jpg", "images/che-phu-thinh-tra.jpg", "images/cam.jpg"],
+    tours: { t1: "images/tour-1-ngay.jpg", t2: "images/tour-2n1d.jpg", t3: "images/tri-an.jpg" },
+    gifts: ["images/tranh-che-kho.jpg", "images/tui-tote.jpg", "images/card.jpg"],
+    stay: "images/nha-san.jpg",
+    gallery: [
+      { img: "images/g1.jpg", cap: "Nhà tưởng niệm trên đỉnh đèo De" }, { img: "images/g2.jpg", cap: "Lán Tỉn Keo" },
+      { img: "images/g3.jpg", cap: "Đồi Khau Tý" }, { img: "images/g4.jpg", cap: "Đêm hội bên bếp lửa" },
+      { img: "images/g5.jpg", cap: "Đồi chè Phú Thịnh" }, { img: "images/g6.jpg", cap: "Làm nón lá cùng nghệ nhân" }
+    ]
+  },
+  // Giá phòng dưới đây là giá mẫu, hãy thay bằng giá thật
+  stay: { badge: "Lưu trú bản địa", title: "Homestay nhà sàn người Tày, Nùng", text: "Giữ nguyên kiến trúc nhà sàn gỗ truyền thống, được nâng cấp tiện nghi khép kín, chăn đệm sạch sẽ. Nơi quây quần bên bếp lửa nghe hát Then.",
+    rooms: [{ name: "Phòng cộng đồng nhà sàn", note: "Phù hợp đoàn học sinh, nhóm bạn", price: 250000, unit: "/khách/đêm" }, { name: "Phòng riêng gia đình (khép kín)", note: "Tiện nghi đầy đủ", price: 650000, unit: "/phòng/đêm" }] },
+  telegram: { title: "BỨC ĐIỆN SỐ 26/27", lines: ["Gửi: các đồng chí du khách.", "Nhiệm vụ: về chiến khu ATK Phú Đình, dâng hương, nấu cơm bếp Hoàng Cầm, ngủ nhà sàn.", "Mang theo: lòng kính trọng và một chiếc bụng đói.", "Thời gian: 2 ngày 1 đêm. Xuất phát khi nhận lệnh."] },
+  // x, y: vị trí trên bản đồ (khung 800x520). stamp:true là điểm có con dấu.
+  places: [
+    { id: "tn", name: "Nhà tưởng niệm Chủ tịch Hồ Chí Minh", when: "Ngày 1, sáng", x: 650, y: 80, stamp: true, desc: "Dâng hương báo công trên đỉnh đèo De, ngắm toàn cảnh núi rừng ATK Định Hóa. Mỗi khách nhận “Mật lệnh hành trình”: bản đồ giấy có mã QR và audio kể chuyện." },
+    { id: "tk", name: "Lán Tỉn Keo", when: "Ngày 1, sáng", x: 530, y: 165, stamp: true, desc: "Nơi từng là nơi làm việc và ở của các cơ quan đầu não kháng chiến." },
+    { id: "pt", name: "Đồi Phong Tướng", when: "Ngày 1, sáng", x: 400, y: 130, stamp: true, desc: "Điểm dừng chân giữa rừng đồi, nghe thuyết minh qua audio." },
+    { id: "bep", name: "Đồi Khau Tý", when: "Ngày 1, trưa", x: 290, y: 225, stamp: false, desc: "Là nơi đặt chân đầu tiên của Chủ tịch Hồ Chí Minh khi Người về An toàn khu (ATK) Định Hóa lãnh đạo cuộc kháng chiến chống thực dân Pháp" },
+    { id: "kt", name: "Thác Khuôn Tát", when: "Ngày 1, chiều", x: 160, y: 300, stamp: true, desc: "Sau trò chơi dân gian ở sân vận động, thư giãn bên dòng thác giữa rừng." },
+    { id: "ns", name: "Nhà sàn và đêm hội “Bên bếp lửa Then”", when: "Ngày 1, tối", x: 275, y: 385, stamp: false, desc: "Nhà sàn Tày, Nùng giữ nguyên kiến trúc gỗ, có phòng khép kín. Nhảy sạp, múa tắc xình, đốt lửa trại." },
+    { id: "ch", name: "Hợp tác xã chè Phú Thịnh", when: "Ngày 2, sáng", x: 450, y: 440, stamp: true, desc: "Thưởng trà, học cách pha trà và nghe hát then." },
+    { id: "nl", name: "Làng nghề nón lá Tày", when: "Ngày 2, sáng", x: 585, y: 360, stamp: true, desc: "Xem và thử làm nón lá cùng nghệ nhân." },
+    { id: "cam", name: "Vườn cam và quà lưu niệm", when: "Ngày 2, chiều", x: 695, y: 440, stamp: false, desc: "Hái cam, mua đặc sản và quà lưu niệm trước khi về." }
+  ],
+  foods: [
+    { name: "Xôi Ngũ Xắc", story: " là món ăn truyền thống nổi tiếng của đồng bào các dân tộc vùng núi phía Bắc, được làm từ gạo nếp nương dẻo thơm nhuộm 5 màu tự nhiên từ cỏ cây." },
+    { name: "Cơm lam", story: "Gạo nếp nướng trong ống nứa, món quen thuộc của đồng bào miền núi." },
+    { name: "Cá rừng", story: "Cá suối nướng hoặc kho, nguyên liệu địa phương." },
+    { name: "Chè Phú Thịnh", story: "Thưởng trà ngay tại hợp tác xã, học cách pha đúng điệu." },
+    { name: "Cam địa phương", story: "Hái tại vườn, mua về làm quà." }
+  ],
+  tours: [
+    { id: "t1", name: "Dấu chân chiến khu", days: "1 ngày", price: 450000, perks: ["Các điểm di tích chính", "Bữa trưa với Xôi Ngũ Sắc", "Mật lệnh hành trình"] },
+    { id: "t2", name: "Chạm ký ức, thưởng hương vị", days: "2 ngày 1 đêm", price: 990000, hot: true, perks: ["Toàn bộ hành trình", "Ngủ homestay nhà sàn", "Đêm hội bên bếp lửa", "Chè, nón lá, vườn cam"] },
+    { id: "t3", name: "Tri ân học đường", days: "1 ngày", price: 380000, perks: ["Dành cho trường học, đoàn thể", "Kịch bản thuyết minh riêng", "Giá theo đoàn từ 20 người"] }
+  ],
+  gifts: [
+    { name: "Tranh chè khô", desc: "Tranh ghép từ chè khô, mỗi bức một phong cảnh." },
+    { name: "Túi tote nhà tưởng niệm", desc: "Túi vải in hình các địa điểm di tích." },
+    { name: "Bộ card chủ đề", desc: "Ẩm thực, bản đồ, văn hóa, di tích, cảnh quan." }
+  ]
+};
+/* ====== HẾT CẤU HÌNH ====== */
+
+const $ = (s) => document.querySelector(s), C = CONFIG;
+const money = (n) => n.toLocaleString("vi-VN") + "đ";
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const I = C.images;
+const pic = (src, alt, bd) => `<div class="pic">${bd ? `<span class="bd">${esc(bd)}</span>` : ""}<span class="ph">${src ? "Thêm ảnh: " + esc(src) : "Chưa có ảnh"}</span>${src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">` : ""}</div>`;
+const stampList = C.places.filter((p) => p.stamp);
+let got = new Set(), sel = 0;
+try { got = new Set(JSON.parse(localStorage.getItem("atk-stamps") || "[]")); } catch (e) {}
+const save = () => { try { localStorage.setItem("atk-stamps", JSON.stringify([...got])); } catch (e) {} };
+
+$("#logo").textContent = C.brand; $("#slogan").textContent = C.slogan; $("#intro").textContent = C.intro;
+document.title = C.brand + " – " + C.slogan;
+$("#foot").innerHTML = `<div><h3>${esc(C.brand)}</h3><p>${esc(C.slogan)}</p></div><div><h3>Liên hệ</h3><p>Hotline/Zalo: ${esc(C.contact.phone)}<br>Email: ${esc(C.contact.email)}<br>${esc(C.contact.address)}</p></div>`;
+
+/* Hiệu ứng xưa -> nay: trang chuyển từ đen trắng sang màu khi cuộn */
+let tick = false;
+function tone() { const max = document.documentElement.scrollHeight - innerHeight; const p = max > 0 ? scrollY / max : 0; document.documentElement.style.setProperty("--g", Math.max(0, 1 - p * 2.2).toFixed(3)); tick = false; }
+addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(tone); } }, { passive: true }); tone();
+
+/* Bức điện đánh máy */
+const T = C.telegram, full = T.lines.join("\n"), tb = $("#tb"); $("#tt").textContent = T.title; tb.style.whiteSpace = "pre-wrap";
+tb.setAttribute("aria-label", full);
+if (matchMedia("(prefers-reduced-motion:reduce)").matches) tb.textContent = full;
+else { let i = 0; tb.classList.add("cur"); const id = setInterval(() => { tb.textContent = full.slice(0, ++i); if (i >= full.length) { clearInterval(id); tb.classList.remove("cur"); } }, 28); }
+
+/* Bản đồ vẽ tay */
+const mount = (fill, d) => `<path d="${d}" fill="${fill}"/>`;
+function scene(kind) {
+  const person = (x, y, c, hat) => `<g transform="translate(${x},${y})"><polygon points="-12,-30 0,-44 12,-30" fill="${hat}"/><circle cx="0" cy="-27" r="5" fill="#e0b48a"/><rect x="-6" y="-22" width="12" height="22" rx="3" fill="${c}"/><rect x="-11" y="-20" width="6" height="14" rx="2" fill="#3b3b35"/><path d="M-3 0 L-5 15 M3 0 L5 15" stroke="#2a2a26" stroke-width="3"/></g>`;
+  if (kind === "old") {
+    const trees = Array.from({ length: 22 }, (_, i) => { const x = 8 + i * 37 + (i % 3) * 6, h = 46 + (i * 17 % 32); return `<polygon points="${x},304 ${x + 15},${304 - h} ${x + 30},304" fill="#33362f"/>`; }).join("");
+    const scr = [90, 250, 410, 590, 700].map((x) => `<line x1="${x}" y1="0" x2="${x + 3}" y2="400" stroke="#fff" stroke-opacity=".18"/>`).join("");
+    const sold = (x, y) => `<g transform="translate(${x},${y})" fill="#1f211d"><ellipse cx="0" cy="-30" rx="12" ry="4"/><path d="M-9 -30 L0 -41 L9 -30Z"/><circle cx="0" cy="-27" r="4.5"/><rect x="-5" y="-22" width="10" height="20" rx="2"/><path d="M-4 -2 L-6 14 M4 -2 L6 14" stroke="#1f211d" stroke-width="3"/><path d="M6 -20 L17 -36" stroke="#1f211d" stroke-width="2"/></g>`;
+    return `<svg viewBox="0 0 800 400" aria-hidden="true"><defs>
+    <linearGradient id="sko" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6cf"/><stop offset="1" stop-color="#cdc3a9"/></linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+    <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+    <rect width="800" height="400" fill="url(#sko)"/>
+    <path d="M0 230 L90 140 L180 200 L300 100 L430 210 L540 130 L680 200 L800 150 V320 H0Z" fill="#aaa28f"/>
+    <rect y="190" width="800" height="90" fill="url(#mist)"/>
+    <path d="M0 280 L120 190 L240 260 L380 170 L520 270 L650 200 L800 270 V330 H0Z" fill="#7b7563"/>
+    ${trees}
+    <path d="M0 335 Q200 295 400 322 T800 312 V400 H0Z" fill="#3f4137"/>
+    <polygon points="248,322 292,274 336,322" fill="#26281f"/><rect x="262" y="320" width="60" height="28" fill="#4a4636"/><rect x="286" y="326" width="12" height="22" fill="#f3d98a"/><circle cx="292" cy="336" r="40" fill="url(#glow)"/>
+    <g fill="#efe9d8" opacity=".6"><circle cx="338" cy="286" r="8"/><circle cx="346" cy="266" r="11"/><circle cx="356" cy="240" r="15"/><circle cx="372" cy="212" r="19"/></g>
+    <ellipse cx="480" cy="338" rx="16" ry="7" fill="#25261f"/><g fill="#efe9d8" opacity=".5"><circle cx="482" cy="322" r="6"/><circle cx="488" cy="306" r="8"/><circle cx="496" cy="286" r="10"/></g>
+    ${sold(560, 372)}${sold(606, 378)}
+    ${scr}
+    <rect width="800" height="400" filter="url(#gr)" opacity=".22" style="mix-blend-mode:multiply"/><rect width="800" height="400" fill="url(#vg)"/>
+    <rect x="6" y="6" width="788" height="388" fill="none" stroke="#f4efe0" stroke-width="10"/>
+    <text x="26" y="378" font-size="14" fill="#f4efe0" style="font-family:var(--mono);font-style:italic">Việt Bắc, những năm kháng chiến</text></svg>`;
+  }
+  const rays = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${650 + Math.cos(a) * 42}" y1="${78 + Math.sin(a) * 42}" x2="${650 + Math.cos(a) * 58}" y2="${78 + Math.sin(a) * 58}" stroke="#ffd75a" stroke-width="4" stroke-linecap="round"/>`; }).join("");
+  const rows = Array.from({ length: 7 }, (_, j) => `<path d="M0 ${312 + j * 14} Q200 ${280 + j * 14} 400 ${306 + j * 14} T800 ${310 + j * 14}" stroke="#2f7a3f" stroke-width="6" fill="none" opacity=".85"/><path d="M0 ${319 + j * 14} Q200 ${287 + j * 14} 400 ${313 + j * 14} T800 ${317 + j * 14}" stroke="#9bd66e" stroke-width="3" fill="none"/>`).join("");
+  const cam = (x, y) => `<g><rect x="${x - 4}" y="${y}" width="8" height="28" fill="#6b4423"/><circle cx="${x}" cy="${y - 6}" r="32" fill="#2f7d3a"/>${[[-14, -14], [10, -18], [-4, 2], [16, 0], [-20, 4], [4, -30]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="5" fill="#ff9f1c"/>`).join("")}</g>`;
+  return `<svg viewBox="0 0 800 400" aria-hidden="true"><defs><linearGradient id="skn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcbe6"/><stop offset="1" stop-color="#eaf7e6"/></linearGradient></defs>
+  <rect width="800" height="400" fill="url(#skn)"/>
+  <circle cx="650" cy="78" r="34" fill="#ffd75a"/>${rays}
+  <g fill="#fff" opacity=".92"><ellipse cx="150" cy="72" rx="46" ry="14"/><ellipse cx="190" cy="60" rx="34" ry="14"/><ellipse cx="430" cy="112" rx="52" ry="14"/><ellipse cx="470" cy="100" rx="30" ry="12"/></g>
+  <path d="M470 54 q8 -9 16 0 q8 -9 16 0 M520 70 q6 -7 12 0 q6 -7 12 0" stroke="#35563d" stroke-width="2.5" fill="none"/>
+  <path d="M0 230 L90 140 L180 200 L300 100 L430 210 L540 130 L680 200 L800 150 V320 H0Z" fill="#9cc9a3"/>
+  <rect x="526" y="119" width="28" height="12" fill="#e8e2cf"/><polygon points="522,119 540,104 558,119" fill="#a63a2c"/><line x1="540" y1="104" x2="540" y2="78" stroke="#555" stroke-width="2"/><rect x="540" y="78" width="17" height="11" fill="#d3261e"/><circle cx="548.5" cy="83.5" r="3" fill="#ffd75a"/>
+  <path d="M0 280 L120 190 L240 260 L380 170 L520 270 L650 200 L800 270 V330 H0Z" fill="#5c9a68"/>
+  <path d="M0 400 V300 Q150 252 330 290 T800 296 V400Z" fill="#4f9a55"/>${rows}
+  <g><polygon points="178,264 250,226 322,264" fill="#6b3f22"/><rect x="198" y="264" width="104" height="34" fill="#a8692f"/><path d="M198 275 H302 M198 286 H302" stroke="#8a5424" stroke-width="2"/><rect x="210" y="270" width="16" height="16" fill="#ffe27a"/><rect x="274" y="270" width="16" height="16" fill="#ffe27a"/><rect x="244" y="272" width="14" height="26" fill="#5a3416"/><g fill="#5a3416"><rect x="200" y="298" width="6" height="26"/><rect x="247" y="298" width="6" height="26"/><rect x="294" y="298" width="6" height="26"/></g><path d="M232 298 L222 324 M262 298 L272 324" stroke="#5a3416" stroke-width="3"/></g>
+  <g fill="#eef2ee" opacity=".75"><circle cx="304" cy="224" r="6"/><circle cx="312" cy="208" r="8"/><circle cx="322" cy="188" r="10"/></g>
+  ${cam(690, 318)}${cam(752, 336)}
+  <path d="M0 388 C150 372 300 396 450 382 S700 374 800 388" stroke="#8fd3e8" stroke-width="9" fill="none"/>
+  ${person(400, 366, "#c8201a", "#e8d28a")}${person(436, 370, "#2e5ea8", "#e8d28a")}${person(472, 366, "#f2b01e", "#e8d28a")}
+  </svg>`;
+}
+function bgArt() {
+  return `<rect width="800" height="520" fill="#d9d5c8"/>
+  ${mount("#bdb8a8", "M0 200 L110 90 L230 180 L360 50 L500 190 L630 90 L800 200 V520 H0Z")}
+  ${mount("#a7ad96", "M0 330 L140 230 L280 320 L430 220 L590 330 L730 250 L800 310 V520 H0Z")}
+  <path d="M0 470 C150 440 250 500 400 470 S650 450 800 480" stroke="#7aa3b5" stroke-width="10" fill="none" opacity=".7"/>
+  ${[0,1,2,3].map((i) => `<path d="M560 ${390 + i * 14} q90 -24 200 0" stroke="#7d9a5a" stroke-width="5" fill="none" opacity=".7"/>`).join("")}`;
+}
+function drawMap() {
+  const P = C.places, path = P.map((p, i) => (i ? "L" : "M") + p.x + " " + p.y).join(" ");
+  $("#map").innerHTML = `<g class="art">${bgArt()}</g><path d="${path}" fill="none" stroke="#1b1f1c" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>` +
+    P.map((p, i) => `<g class="node${got.has(p.id) ? " on" : ""}${i === sel ? " sel" : ""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p.name)}"><circle cx="${p.x}" cy="${p.y}" r="15"/><text x="${p.x}" y="${p.y + 5}" text-anchor="middle">${i + 1}</text><text class="lb" x="${p.x}" y="${p.y + 34}" text-anchor="middle">${esc(p.name.split(" ").slice(0, 3).join(" "))}</text></g>`).join("");
+}
+function drawPanel() {
+  const p = C.places[sel], d = got.has(p.id);
+  $("#panel").innerHTML = pic(I.places[p.id], p.name) + `<small>${esc(p.when)}</small><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="pn">${p.stamp ? `<button class="stampbtn${d ? " done" : ""}" id="stb" type="button"${d ? " disabled" : ""}>${d ? "Đã đóng dấu" : "Đóng dấu"}</button>` : ""}<button class="mini" id="pv" type="button"${sel === 0 ? " disabled" : ""}>Điểm trước</button><button class="mini" id="nx" type="button"${sel === C.places.length - 1 ? " disabled" : ""}>Điểm tiếp theo</button></div>`;
+}
+function drawPass() {
+  $("#slots").innerHTML = stampList.map((s, i) => got.has(s.id) ? `<div class="slot on" style="--r:${(i * 37 % 21) - 10}deg">${esc(s.name)}</div>` : `<div class="slot">${esc(s.name)}</div>`).join("");
+  const n = stampList.filter((s) => got.has(s.id)).length, t = stampList.length;
+  $("#count").textContent = n === t ? "Đủ dấu! Đưa thẻ cho hướng dẫn viên để nhận quà." : `Đã đóng ${n}/${t} dấu`;
+}
+const all = () => { drawMap(); drawPanel(); drawPass(); };
+const go = (i) => { sel = i; drawMap(); drawPanel(); };
+$("#map").addEventListener("click", (e) => { const n = e.target.closest(".node"); if (n) go(+n.dataset.i); });
+$("#map").addEventListener("keydown", (e) => { const n = e.target.closest(".node"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(+n.dataset.i); n.blur(); $("#panel").querySelector("button")?.focus(); } });
+$("#panel").addEventListener("click", (e) => {
+  const id = e.target.id;
+  if (id === "stb") { got.add(C.places[sel].id); save(); all(); }
+  if (id === "pv" && sel > 0) go(sel - 1);
+  if (id === "nx" && sel < C.places.length - 1) go(sel + 1);
+});
+$("#reset").addEventListener("click", () => { got.clear(); save(); all(); });
+all();
+
+/* Xưa và nay */
+$("#old").innerHTML = C.photoOld ? `<div class="ph" style="background-image:url('${esc(C.photoOld)}')"></div>` : scene("old");
+$("#now").innerHTML = C.photoNew ? `<div class="ph" style="background-image:url('${esc(C.photoNew)}')"></div>` : scene("new");
+$("#rg").addEventListener("input", (e) => $("#cmp").style.setProperty("--p", e.target.value + "%"));
+$("#pairs").innerHTML = C.compare.map((c) => `<div class="pair"><div class="o"><b>Xưa</b>${esc(c.old)}</div><div class="n"><b>Nay</b>${esc(c.now)}</div></div>`).join("");
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches && "IntersectionObserver" in window) {
+  $("#cmp").style.setProperty("--p", "94%"); $("#rg").value = 94;
+  new IntersectionObserver((en, ob) => { if (!en[0].isIntersecting) return; ob.disconnect(); let t0; const step = (t) => { t0 = t0 || t; const k = Math.min(1, (t - t0) / 1500), v = Math.round(94 - 44 * (1 - Math.pow(1 - k, 3))); $("#cmp").style.setProperty("--p", v + "%"); $("#rg").value = v; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, { threshold: .5 }).observe($("#cmp"));
+}
+
+/* Ẩm thực, quà, tour */
+$("#foods").innerHTML = C.foods.map((f, i) => `<article class="tk im">${pic(I.foods[i], f.name, "Ẩm thực")}<div class="bodyc"><h3>${esc(f.name)}</h3><details><summary>Mở thẻ câu chuyện món ăn</summary><p>${esc(f.story)}</p></details></div></article>`).join("");
+const S = C.stay;
+$("#stay").innerHTML = pic(I.stay, S.title, S.badge) + `<div class="bodyc"><h2 style="font-size:1.7rem">${esc(S.title)}</h2><p>${esc(S.text)}</p><div class="rooms">${S.rooms.map((r) => `<div class="room"><b>${esc(r.name)}</b><br>${esc(r.note)}<div class="price">${money(r.price)} <small>${esc(r.unit)}</small></div></div>`).join("")}</div><a class="btn dark" href="#dat-tour">Đặt phòng kèm tour</a></div>`;
+$("#gal").innerHTML = I.gallery.map((g) => `<figure>${pic(g.img, g.cap)}<figcaption>${esc(g.cap)}</figcaption></figure>`).join("");
+if (I.hero) { const h = $(".hero"); h.style.backgroundImage = `linear-gradient(rgba(20,24,21,.78),rgba(20,24,21,.78)),url("${I.hero}")`; h.style.backgroundSize = "cover"; }
+$("#gifts").innerHTML = C.gifts.map((g, i) => `<article class="tk im">${pic(I.gifts[i], g.name)}<div class="bodyc"><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p><p style="margin-top:10px"><a href="${esc(C.contact.shopee)}" target="_blank" rel="noopener">Xem trên Shopee</a></p></div></article>`).join("");
+$("#tours").innerHTML = C.tours.map((t) => `<article class="tk im${t.hot ? " hot" : ""}">${pic(I.tours[t.id], t.name, t.days)}<div class="bodyc">${t.hot ? '<span class="tag">Được chọn nhiều</span>' : ""}<h3>${esc(t.name)}</h3><p>${esc(t.days)}</p><div class="price">${money(t.price)} <small>/ người</small></div><ul>${t.perks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul><button class="btn dark" type="button" data-t="${t.id}">Chọn tour này</button></div></article>`).join("");
+$("#tour-sel").innerHTML = C.tours.map((t) => `<option value="${t.id}">${esc(t.name)} (${esc(t.days)})</option>`).join("");
+const tourOf = () => C.tours.find((t) => t.id === $("#tour-sel").value);
+function calc() { const n = Math.max(1, parseInt($("#ppl").value) || 0); $("#total").textContent = "Tạm tính: " + money(tourOf().price * n); }
+$("#tours").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; $("#tour-sel").value = b.dataset.t; calc(); $("#dat-tour").scrollIntoView(); $("#name").focus({ preventScroll: true }); });
+["#tour-sel", "#ppl"].forEach((s) => $(s).addEventListener("input", calc)); calc();
+const td = new Date(); td.setMinutes(td.getMinutes() - td.getTimezoneOffset()); $("#date").min = td.toISOString().slice(0, 10);
+
+$("#bk").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = { name: $("#name").value.trim(), phone: $("#phone").value.replace(/[\s.-]/g, ""), date: $("#date").value, ppl: parseInt($("#ppl").value), email: $("#email").value.trim(), note: $("#note").value.trim() }, er = {};
+  if (v.name.length < 2) er.name = "Nhập họ và tên.";
+  if (!/^(0|\+84)\d{9,10}$/.test(v.phone)) er.phone = "Số điện thoại chưa đúng (ví dụ 0912345678).";
+  if (!v.date || v.date < $("#date").min) er.date = "Chọn ngày khởi hành từ hôm nay trở đi.";
+  if (!(v.ppl >= 1 && v.ppl <= 50)) er.ppl = "Số người từ 1 đến 50.";
+  document.querySelectorAll("[data-e]").forEach((s) => (s.textContent = er[s.dataset.e] || ""));
+  if (Object.keys(er).length) { $("#" + Object.keys(er)[0]).focus(); return; }
+  const t = tourOf(), d = v.date.split("-").reverse().join("/");
+  const text = `PHIẾU ĐẶT TOUR – ${C.brand}\nTour: ${t.name} (${t.days})\nNgày đi: ${d}\nSố người: ${v.ppl}\nTạm tính: ${money(t.price * v.ppl)}\nKhách: ${v.name}\nĐiện thoại: ${v.phone}${v.email ? "\nEmail: " + v.email : ""}${v.note ? "\nGhi chú: " + v.note : ""}`;
+  $("#sum").textContent = text; $("#zalo").href = "https://zalo.me/" + C.contact.zalo;
+  $("#mail").href = `mailto:${C.contact.email}?subject=${encodeURIComponent("Đặt tour " + t.name)}&body=${encodeURIComponent(text)}`;
+  $("#cmsg").textContent = ""; $("#result").style.display = "block"; $("#result").scrollIntoView({ block: "center" });
+});
+$("#copy").addEventListener("click", async () => {
+  const text = $("#sum").textContent;
+  try { await navigator.clipboard.writeText(text); } catch (e) { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch (x) {} a.remove(); }
+  $("#cmsg").textContent = "Đã sao chép. Dán vào Zalo hoặc email để gửi.";
+});
+</script>
+</body>
+</html>
